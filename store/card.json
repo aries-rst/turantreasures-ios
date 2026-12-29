@@ -1,0 +1,29 @@
+{
+ "build": "1",
+ "loc": {
+  "en-US": {
+   "name": "Treasures of Turan",
+   "sub": "Silk Road match-3 puzzle",
+   "kw": "match3,match three,tile,jewel,offline,swap,adventure,samarkand,artifact,brain,casual,caravan,level",
+   "promo": "60 levels in six ancient cities: match tiles, lower the shards and restore the lost treasures of the Silk Road. No internet needed.",
+   "desc": "Looking for a match-3 game where flatbread, copper ewers and skullcaps replace the usual candy, and every chapter opens an ancient city? Join the caravan on the Silk Road!\n\nThe old treasury stands empty: six precious things are broken and their pieces are scattered across the cities. Match three or more tiles, drop the shards to the bottom of the board and bring the treasures home.\n\nTHE JOURNEY\n• 60 levels in six cities: Termez, Kokand, Shahrisabz, Khiva, Bukhara and Samarkand\n• Illustrated maps, a travelling caravan and music for every city\n• Short stories about the history of each city\n• Six artifacts, from a griffin bracelet to Ulugh Beg's astrolabe\n\nTHE GAME\n• Special tiles and the power of the sun\n• Four tools: hammer, ketmen hoe, hourglass and swap\n• Locks and ice on harder levels\n• Up to three stars for every level\n• The timer starts only with your first move\n\nCOMFORT\n• Play offline, no account needed\n• Three languages: English, Russian and Uzbek\n• Separate volume sliders for music and sounds\n\nThe game is free and contains ads. A one-time Premium purchase removes the banner and the ads between cities, and gives you +60 seconds and new lives without watching videos.\n\nGather all six treasures and receive the golden heavenly horse!\n\nPrivacy policy: https://arestilabs.com/privacy\nTerms of use: https://arestilabs.com/terms",
+   "iap": [
+    "Premium",
+    "No banner or city ads; +60 s and lives, no videos"
+   ]
+  },
+  "ru": {
+   "name": "Сокровища Турана",
+   "sub": "Три в ряд на Шёлковом пути",
+   "kw": "головоломка,match 3,фишки,офлайн,без интернета,самоцветы,приключение,самарканд,артефакт,уровни",
+   "promo": "60 уровней в шести древних городах: собирайте фишки, опускайте осколки и возвращайте сокровища Шёлкового пути. Без интернета.",
+   "desc": "Хотите поиграть в «три в ряд», где вместо конфет лепёшки, кумганы и тюбетейки, а за уровнями открываются древние города? Отправляйтесь с караваном по Шёлковому пути!\n\nСтарая сокровищница опустела: шесть драгоценных вещей разбиты, а их части разошлись по городам. Собирайте фишки по три и больше, опускайте осколки на дно поля и возвращайте сокровища домой.\n\nПУТЕШЕСТВИЕ\n• 60 уровней в шести городах: Термез, Коканд, Шахрисабз, Хива, Бухара, Самарканд\n• Нарисованные карты, караван и свои мелодии\n• Короткие рассказы об истории каждого города\n• Шесть артефактов: от браслета с грифонами до астролябии Улугбека\n\nИГРА\n• Особые фишки и «солнечная сила»\n• Четыре инструмента: молоток, кетмень, песочные часы и обмен\n• Замки и лёд на сложных уровнях\n• До трёх звёзд за каждый уровень\n• Таймер начинает идти только с первого хода\n\nУДОБНО\n• Играть можно без интернета и без регистрации\n• Три языка: русский, узбекский, английский\n• Отдельные регуляторы громкости музыки и звуков\n\nИгра бесплатная, с рекламой. Разовая покупка Premium убирает баннер и рекламу между городами и даёт +60 секунд и новую жизнь без просмотра роликов.\n\nСоберите все шесть сокровищ и получите золотого небесного коня!\n\nПолитика конфиденциальности: https://arestilabs.com/privacy\nУсловия использования: https://arestilabs.com/terms",
+   "iap": [
+    "Premium",
+    "Без баннера и рекламы; +60 с и жизни без роликов"
+   ]
+  }
+ },
+ "notes": "Treasures of Turan is a single-player match-3 game: 60 hand-made levels in six ancient cities of Central Asia, each with its own map, music, story and an artifact restored piece by piece. The rules, levels, story and artwork were made for this game; it works offline.\n\nHOW TO USE (no account, no login, no demo credentials):\n1. Launch the app and choose a language (English, Russian or Uzbek; it can be changed later in the settings).\n2. Read the short story of the city and tap \"Set out\". On the chapter map tap \"Play\".\n3. Swap neighbouring tiles to line up three of a kind. The goal of a level is to clear the tiles under the golden shards until they reach the bottom of the board. The timer starts with the first move.\n4. Matches of 4 and more create special tiles and charge the sun (bottom left). The four buttons next to it are tools: hammer, ketmen hoe, hourglass, swap.\n5. \"All chapters\" on the chapter map opens the general map of six cities; the gear button there opens the settings.\nThere are 3 lives; a lost level takes one, and one life comes back every 30 minutes, for a rewarded video or for 5000 points earned in the game.\n\nPAID FEATURE: general map > \"Premium\" (also in the settings), the only In-App Purchase, non-consumable com.ariesrst.turantreasures.app.premium. It removes the banner and the ads between cities, and gives +60 seconds and a new life without watching a video. \"Restore purchase\" is in the same window.\n\nEXTERNAL SERVICES: Apple StoreKit and Google AdMob (banner on the maps and under the board, an interstitial only between cities, voluntary rewarded videos for +60 seconds or a life; the consent form and the App Tracking Transparency question are shown first). No analytics of our own, no accounts, no user-generated content. \"More of our games\" opens our web site.\n\nREGIONAL DIFFERENCES: none. REGULATED / THIRD-PARTY MATERIAL: none.",
+ "iapNote": "General map > Premium (or gear button > Premium). Removes the banner and the ads between cities, gives +60 seconds and a new life without watching a video. One-time purchase; Restore purchase is in the same window."
+}

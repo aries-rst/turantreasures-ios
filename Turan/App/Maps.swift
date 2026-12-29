@@ -22,6 +22,11 @@ struct Road {
         return CGPoint(x: points[i - 1].x + (points[i].x - points[i - 1].x) * t, y: points[i - 1].y + (points[i].y - points[i - 1].y) * t)
     }
 }
+/// Точка на отрезке: доля j / n (для кривых — алгоритм де Кастельжо)
+private func mix(_ a: CGPoint, _ b: CGPoint, _ j: Int, _ n: Int) -> CGPoint {
+    let t = CGFloat(j) / CGFloat(n)
+    return CGPoint(x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t)
+}
 private func smooth(_ k: CGFloat) -> CGFloat { k * k * (3 - 2 * k) }
 private func pulse(_ ms: Double, _ period: Double) -> CGFloat { 0.5 + 0.5 * sin(ms / period * .pi) }
 
@@ -66,13 +71,10 @@ struct Fit {
         for i in 0..<n - 1 {
             let p = at(i), a = at(max(i - 1, 0)), c = at(i + 1), e = at(min(i + 2, n - 1))
             if isStop(i) { path = CGMutablePath(); path.move(to: p); line = [p] }
-            let c1 = CGPoint(x: p.x + (c.x - a.x) / 6, y: p.y + (c.y - a.y) / 6), c2 = CGPoint(x: c.x - (e.x - p.x) / 6, y: c.y - (e.y - p.y) / 6)
+            let c1 = CGPoint(x: p.x + (c.x - a.x) / 6, y: p.y + (c.y - a.y) / 6)
+            let c2 = CGPoint(x: c.x - (e.x - p.x) / 6, y: c.y - (e.y - p.y) / 6)
             path.addCurve(to: c, control1: c1, control2: c2)
-            for j in 1...16 {
-                let t = CGFloat(j) / 16, m = 1 - t
-                let k0 = m * m * m, k1 = 3 * m * m * t, k2 = 3 * m * t * t, k3 = t * t * t
-                line.append(CGPoint(x: k0 * p.x + k1 * c1.x + k2 * c2.x + k3 * c.x, y: k0 * p.y + k1 * c1.y + k2 * c2.y + k3 * c.y))
-            }
+            for j in 1...16 { line.append(mix(mix(mix(p, c1, j, 16), mix(c1, c2, j, 16), j, 16), mix(mix(c1, c2, j, 16), mix(c2, c, j, 16), j, 16), j, 16)) }
             if isStop(i + 1) { out.append(Road(path, line)) }
         }
         self.look = look; u = d.w / 100; roads = out; stops = (0..<n).filter(isStop).map(at)
@@ -138,7 +140,7 @@ private let bends = [CGPoint(x: 600, y: 740), CGPoint(x: 330, y: 590), CGPoint(x
             let la = Levels.cities[i].look, lb = Levels.cities[i + 1].look, p = cityPoints[la], q = cityPoints[lb], b = bends[min(la, lb)]
             let a = CGPoint(x: p.x, y: p.y), c = CGPoint(x: q.x, y: q.y), path = CGMutablePath()
             path.move(to: a); path.addQuadCurve(to: c, control: b)
-            return Road(path, (0...32).map { j in let t = CGFloat(j) / 32, m = 1 - t; return CGPoint(x: m * m * a.x + 2 * m * t * b.x + t * t * c.x, y: m * m * a.y + 2 * m * t * b.y + t * t * c.y) })
+            return Road(path, (0...32).map { j in mix(mix(a, b, j, 32), mix(b, c, j, 32), j, 32) })
         }
         super.init(1087, 1447)
     }
@@ -170,7 +172,9 @@ private let bends = [CGPoint(x: 600, y: 740), CGPoint(x: 330, y: 590), CGPoint(x
         var p = CGPoint(x: to.x, y: to.y), sx = to.camelX, sy = to.camelY
         if let f = from, f != at, travel < 1 {
             let e = smooth(travel), a = points[f]
-            p = roads[f].point(e); sx = a.camelX + (to.camelX - a.camelX) * e; sy = a.camelY + (to.camelY - a.camelY) * e
+            p = roads[f].point(e)
+            sx = a.camelX + (to.camelX - a.camelX) * e
+            sy = a.camelY + (to.camelY - a.camelY) * e
         }
         camel(g, p.x + sx, p.y + sy, 66)
     }
