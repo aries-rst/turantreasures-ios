@@ -21,7 +21,7 @@ private struct LanguageButtons: View {
     @ObservedObject var app: App
     var row = false
     var body: some View { if row { HStack(spacing: 6) { list } } else { list } }
-    private var list: some View { ForEach(Lang.allCases, id: \.self) { l in GoldButton(l.title, icon: l == S.lang ? "checkmark" : nil) { app.pick(l) } } }
+    private var list: some View { ForEach(Lang.allCases, id: \.self) { l in GoldButton(l.title, icon: l == S.lang ? "checkmark" : nil, lines: row ? 1 : nil) { app.pick(l) } } }
 }
 struct LanguageScreen: View {
     @ObservedObject var app: App

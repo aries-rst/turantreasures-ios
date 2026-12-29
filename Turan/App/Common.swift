@@ -26,11 +26,11 @@ struct GoldButton<L: View>: View {
     }
 }
 extension GoldButton where L == AnyView {
-    init(_ s: String, icon: String? = nil, enabled: Bool = true, _ action: @escaping () -> Void) {
+    init(_ s: String, icon: String? = nil, lines: Int? = nil, enabled: Bool = true, _ action: @escaping () -> Void) {
         self.init(enabled: enabled, action) {
-            AnyView(HStack(spacing: 6) {
-                if let i = icon { Image(systemName: i).font(.system(size: 15, weight: .bold)) }
-                Text(verbatim: s).font(.system(size: 16, weight: .bold)).multilineTextAlignment(.center).minimumScaleFactor(0.7)
+            AnyView(HStack(spacing: lines == 1 ? 3 : 6) {
+                if let i = icon { Image(systemName: i).font(.system(size: lines == 1 ? 11 : 15, weight: .bold)) }
+                Text(verbatim: s).font(.system(size: 16, weight: .bold)).multilineTextAlignment(.center).lineLimit(lines).minimumScaleFactor(lines == 1 ? 0.5 : 0.7)
             })
         }
     }

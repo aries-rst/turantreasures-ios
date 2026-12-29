@@ -2,7 +2,7 @@
 import os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 src, W, H = sys.argv[1], 1320, 2868
-FONT = "/usr/share/fonts/truetype/google-fonts/ofl/playfairdisplay/PlayfairDisplay[wght].ttf"
+FONT = "/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf"
 T = [("blast", "4_shahrisabz", "Три в ряд на\nШёлковом пути", "Match three on\nthe Silk Road"), ("map1", "6_termez", "60 уровней\nс караваном", "60 levels with\nyour caravan"),
      ("city", "5_kokand", "Соберите шесть\nсокровищ", "Restore six\nlost treasures"), ("world", "3_khiva", "Шесть древних\nгородов", "Six ancient\ncities"),
      ("game6", "1_samarkand", "Особые фишки\nи солнце", "Special tiles and\nthe power of the sun"), ("game3", "4_shahrisabz", "Замки, лёд и\nчетыре инструмента", "Locks, ice and\nfour tools"),
@@ -20,7 +20,7 @@ for loc, lang, col in (("ru", "ru", 2), ("en-US", "en", 3)):
         m = Image.new("L", (w * 2, h * 2)); ImageDraw.Draw(m).rounded_rectangle((0, 0, w * 2 - 1, h * 2 - 1), r * 2, fill=255); bg.paste(shot, (x, y), m.resize((w, h), Image.LANCZOS))
         size = 118
         while True:
-            f = ImageFont.truetype(FONT, size); f.set_variation_by_axes([800])
+            f = ImageFont.truetype(FONT, size)
             if max(d.textlength(s, font=f) for s in t[col].split("\n")) <= W - 100: break
             size -= 4
         lh = round(size * 1.16); top = (y - 14 - lh * 2) // 2

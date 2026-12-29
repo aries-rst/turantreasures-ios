@@ -1,1 +1,1 @@
-blast_en map1_en city_en world_en game6_en game3_en intro_en reward_en blast_ru map1_ru city_ru world_ru game6_ru game3_ru intro_ru reward_ru tip2_ru premium_en se.settings_ru se.game3_ru_b se.world_ru_b
+se.settings_ru se.settings_uz
