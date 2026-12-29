@@ -35,10 +35,10 @@ private let SPARK = hexc(0xffe07a)
 
     // Подложка поля: тень, золотая кромка по форме поля и светлые клетки.
     private func buildLayer(_ size: CGSize) -> UIImage {
-        let b = session.board
+        let b = session.board, boxes = b.cells.map(rect)
         return render(size) { g in
             g.translateBy(x: origin.x, y: origin.y)
-            func rim(_ e: CGFloat) -> CGPath { let p = CGMutablePath(); for c in b.cells { p.addPath(rounded(rect(c).insetBy(dx: -e, dy: -e), e + 4)) }; return p }
+            func rim(_ e: CGFloat) -> CGPath { let p = CGMutablePath(); for q in boxes { p.addPath(rounded(q.insetBy(dx: -e, dy: -e), e + 4)) }; return p }
             g.saveGState(); g.setShadow(offset: CGSize(width: 0, height: 3), blur: 10, color: rgb(0, 0, 0, 0.6).cgColor); g.fill(rim(6.5), rgb(58, 33, 6)); g.restoreGState()
             g.linear(rim(5), .zero, CGPoint(x: CGFloat(b.cols) * cell, y: CGFloat(b.rows) * cell), [hexc(0xfff0b0), hexc(0xd9a03a), hexc(0xffe08a), hexc(0xa8701a), hexc(0xf6cc62)])
             g.fill(rim(1.8), rgb(90, 56, 8))
