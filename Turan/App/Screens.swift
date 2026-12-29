@@ -19,7 +19,9 @@ struct SplashScreen: View {
 }
 private struct LanguageButtons: View {
     @ObservedObject var app: App
-    var body: some View { ForEach(Lang.allCases, id: \.self) { l in GoldButton(l.title, icon: l == S.lang ? "checkmark" : nil) { app.pick(l) } } }
+    var row = false
+    var body: some View { if row { HStack(spacing: 6) { list } } else { list } }
+    private var list: some View { ForEach(Lang.allCases, id: \.self) { l in GoldButton(l.title, icon: l == S.lang ? "checkmark" : nil) { app.pick(l) } } }
 }
 struct LanguageScreen: View {
     @ObservedObject var app: App
@@ -165,7 +167,7 @@ struct SettingsDialog: View {
     @ObservedObject var app: App
     var body: some View {
         GameDialog(app, S.SETTINGS) {
-            LanguageButtons(app: app)
+            LanguageButtons(app: app, row: true)
             VolumeSliders(app: app)
             GoldButton(S.vibration(app.haptics.on)) { app.toggleVibration() }
             GoldButton("Premium", icon: "star.fill") { app.premiumOpen = true }
@@ -182,7 +184,8 @@ struct PremiumDialog: View {
     @ObservedObject var app: App
     var body: some View {
         let p = app.premium!
-        GameDialog(app, "Premium", p.owned ? S.PREMIUM_ACTIVE : S.PREMIUM_TEXT) {
+        GameDialog(app, "Premium") {
+            Prose(p.owned ? S.PREMIUM_ACTIVE : S.PREMIUM_TEXT)
             if !p.owned {
                 GoldButton(p.price.map { S.buy($0) } ?? S.STORE_WAIT, enabled: p.price != nil && !p.busy) { p.buy() }
                 GoldButton(S.RESTORE, enabled: !p.busy) { p.restore() }

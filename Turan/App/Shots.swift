@@ -15,7 +15,7 @@ import SwiftUI
         guard let x = name?.split(separator: "_").map(String.init), x.count >= 2 else { return }
         let save = app.save, kind = x[0]
         save.wipe()
-        app.audio.soundOn = false; app.audio.musicOn = false
+        app.audio.soundVolume = 0; app.audio.musicVolume = 0
         let lang = Lang(rawValue: x[1]) ?? .en
         func done(_ n: Int) { for i in 0..<n { save.complete(i); save.keepStars(i, [3, 3, 2, 3, 1, 3, 2, 3, 3, 2][i % 10]) }; for c in 0...min(n / 10, 5) { _ = save.firstVisit(c) } }
         if kind == "lang" { return }

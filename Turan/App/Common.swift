@@ -6,9 +6,11 @@ enum Pal {
 }
 func Txt(_ s: String, _ size: CGFloat = 15, _ color: Color = .white, _ w: Font.Weight = .regular) -> Text { Text(verbatim: s).font(.system(size: size, weight: w)).foregroundColor(color) }
 func Title(_ s: String, _ size: CGFloat = 20, _ color: Color = Pal.gold) -> Text { Text(verbatim: s).font(.system(size: size, weight: .bold, design: .serif)).foregroundColor(color) }
+/// Текст окна: по центру, а список с точками — по левому краю
+func Prose(_ s: String) -> some View { let list = s.contains("•"); return Txt(s).multilineTextAlignment(list ? .leading : .center).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: list ? .leading : .center) }
 func mmss(_ s: Int) -> String { "\(s / 60):" + (s % 60 < 10 ? "0" : "") + "\(s % 60)" }
 
-struct Press: ButtonStyle { func makeBody(configuration c: Configuration) -> some View { c.label.scaleEffect(c.isPressed ? 0.96 : 1).brightness(c.isPressed ? 0.06 : 0) } }
+struct Press: ButtonStyle { func makeProse(configuration c: Configuration) -> some View { c.label.scaleEffect(c.isPressed ? 0.96 : 1).brightness(c.isPressed ? 0.06 : 0) } }
 
 struct GoldButton<L: View>: View {
     @EnvironmentObject private var sounds: Clicks

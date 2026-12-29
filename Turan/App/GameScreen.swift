@@ -198,7 +198,7 @@ private struct TipDialog: View {
     var body: some View {
         GameDialog(app, S.tipTitle(tip)) {
             if let p = picture { Image(uiImage: p).resizable().scaledToFit().frame(width: 88, height: 88) }
-            Txt(S.tipText(tip)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            Prose(S.tipText(tip))
             GoldButton(S.GOT_IT) { ctl.closeTip() }
         }
     }
