@@ -216,6 +216,7 @@ private struct GameDialogs: View {
         case .paused:
             GameDialog(app, S.PAUSE) {
                 GoldButton(S.CONTINUE) { s.resumeGame() }
+                GoldButton(S.SETTINGS, icon: "gearshape.fill") { app.settings = true }
                 GoldButton(hud.started ? S.minusLife(S.RESTART) : S.RESTART) { s.forfeit(); app.play(hud.level) }
                 GoldButton(hud.started ? S.minusLife(S.TO_MAP) : S.TO_MAP) { s.forfeit(); app.chapter(city) }
             }

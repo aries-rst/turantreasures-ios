@@ -93,7 +93,7 @@ struct ChapterScreen: View {
             HStack(spacing: 6) {
                 Button { app.click(); app.asking = Asking(level: nil) } label: { Hearts(n: lives).padding(8).contentShape(Rectangle()) }.buttonStyle(Press()).accessibilityLabel(Text(verbatim: S.livesTitle(lives)))
                 Title(S.chapterTitle(city), 19).lineLimit(2).minimumScaleFactor(0.6).multilineTextAlignment(.center).frame(maxWidth: .infinity)
-                AudioButtons(app: app)
+                HStack(spacing: 6) { AudioButtons(app: app); RoundButton(icon: "gearshape.fill", label: S.SETTINGS) { app.click(); app.settings = true } }
             }
             TimelineView(.animation(minimumInterval: 1 / 30)) { line in
                 let ms = line.date.timeIntervalSince(start) * 1000
@@ -104,6 +104,7 @@ struct ChapterScreen: View {
             HStack(spacing: 8) {
                 GoldButton(S.ABOUT) { app.intro(city) }
                 GoldButton(S.ALL_CHAPTERS) { app.world() }
+                if !app.premium.owned { GoldButton("Premium", icon: "star.fill", lines: 1) { app.premiumOpen = true } }
             }
         }.onReceive(timer) { _ in if lives != save.lives { lives = save.lives } }
     }

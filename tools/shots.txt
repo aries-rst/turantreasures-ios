@@ -1,1 +1,1 @@
-se.settings_ru se.settings_uz
+map1_ru map3_ru pause_ru se.settings_ru se.map3_ru_b se.map2_uz_b
