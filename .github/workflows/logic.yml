@@ -1,0 +1,15 @@
+name: Logic check
+# the rules of the game are compared with the Android version; no Mac is needed
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'Turan/Core/**', 'Tests/**', .github/workflows/logic.yml ]
+  workflow_dispatch:
+jobs:
+  logic:
+    runs-on: ubuntu-latest
+    container: swift:6.1
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p /tmp/o && swiftc -swift-version 5 -O -D DEBUG Turan/Core/*.swift Tests/main.swift -o /tmp/o/logic
+      - run: /tmp/o/logic Tests/ref.txt
