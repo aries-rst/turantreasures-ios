@@ -22,6 +22,7 @@ App ID ca-app-pub-9638598348702189~9609862599, баннер /1755423303, меж�
 - `tools/shots.txt` — какие экраны снять в симуляторе; снимки попадают в ветку `shots`. `tools/store_pics.py` собирает картинки магазина.
 - `store/card.json` — тексты карточки RU/EN и номер сборки, `tools/asc_card.py` заполняет карточку.
 - Подпись: в `aries-rst/logicquintet-ios` задания «Treasures of Turan to TestFlight» (`turan.yml`) и «Treasures of Turan store card» (`turan_card.yml`). Секреты лежат там, репозиторий не удалять.
+- Если машины macos-26 не находятся, запускать сборку на macos-26-intel или macos-15-intel.
 
 ## Отличия от Android
 - Нет кнопки «Выход» (правило Apple). В настройках добавлены условия и «Другие игры».
